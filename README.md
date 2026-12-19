@@ -1,16 +1,14 @@
-![Building crack classification · FFNN, LSTM, CNN and ResNet18](docs/assets/cover.svg)
-
 # Building Crack Classification
 
-**Collaborative academic project** · Python · PyTorch · torchvision · scikit-learn
+**Collaborative academic project** · [Four-model notebook](notebooks/four_models.ipynb) · [Ibrahim’s FFNN guide](docs/FFNN.md) · [Test results](results/comparison.csv)
 
-Which image representation helps a classifier recognize cracks? We compared compact principal components, ordered pixel rows, learned convolutional features and a pretrained residual network on the same split of 96,092 images. The models assign an image-level label. They do not locate a crack, measure its width or establish structural safety.
+Our team compared four PyTorch classifiers on a common split of 96,092 building images. We tested whether a compact representation of grayscale pixels could detect cracks as reliably as models that learn from rows or local image features. The models assign an image-level label. They do not locate a crack, measure its width or establish structural safety.
 
 [Results](#four-model-comparison) · [Ibrahim’s FFNN](#feedforward-neural-network) · [Other models](#other-models) · [Run guide](#run-guide) · [Technical deep dive](docs/FFNN.md)
 
 ## Team and individual contributions
 
-**Ibrahim Sherif** contributed data preprocessing, Incremental PCA feature extraction, the feedforward neural network and model evaluation. The other members of the academic team are credited collectively for their contributions to the four-model project. The comparison and its conclusions represent teamwork.
+**Ibrahim Sherif** contributed data preprocessing, Incremental PCA feature extraction, the feedforward neural network and model evaluation. The **academic project team** shares credit for the complete comparison, including the LSTM, CNN and ResNet18 experiments.
 
 ## Four-model comparison
 
@@ -70,7 +68,7 @@ The forward pass maps 64 inputs through **512 → 256 → 128 → 2**. The outpu
 
 *Validation accuracy peaked at epoch 10. Training continued through epoch 15, but the notebook restored epoch 10 for evaluation.*
 
-The selected model reached **88.46% validation accuracy** and **88.10% test accuracy**. It produced 483 false alarms and missed 1,232 cracked images. The compressed representation removes explicit spatial structure, so a small crack may contribute little to the highest-variance directions. A future experiment could test local patch features while holding the split and training schedule fixed.
+The FFNN selected from the [validation history](results/epochs.csv) reached **88.46% validation accuracy** and **88.10% test accuracy**. It produced 483 false alarms and missed 1,232 cracked images. The compressed representation removes explicit spatial structure, so a small crack may contribute little to the highest-variance directions. A future experiment could test local patch features while holding the split and training schedule fixed.
 
 ### Interpreting the errors
 
@@ -106,7 +104,7 @@ With 224 × 224 inputs, AdamW trained only the replacement head’s parameters f
 
 ### Inspect results without training
 
-The following command needs only Python and the repository files. Run it from the root.
+Run this snippet in Python from the repository root. It reads the recorded test rows with the standard library. No model download or dataset is needed.
 
 ```python
 import csv
